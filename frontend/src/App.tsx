@@ -1,15 +1,15 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 
-import { LoginPage } from "./pages/auth/LoginPage"
-import { RegisterPage } from "./pages/auth/RegisterPage"
-import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage"
-import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage"
-import { authService } from "./services/authService"
+import { LoginPage } from "@/pages/auth/LoginPage"
+import { RegisterPage } from "@/pages/auth/RegisterPage"
+import { ForgotPasswordPage } from "@/pages/auth/ForgotPasswordPage"
+import { ResetPasswordPage } from "@/pages/auth/ResetPasswordPage"
+import { authService } from "@/services/authService"
 
-import { AppLayout } from "./components/layout/AppLayout"
-import { ClientsPage } from "./pages/clients/ClientsPage"
-import { ClientDetailPage } from "./pages/clients/ClientDetailPage"
-import { ReportPage } from "./pages/reports/ReportPage"
+import { AppLayout } from "@/components/layout/AppLayout"
+import { ClientsPage } from "@/pages/clients/ClientsPage"
+import { ClientDetailPage } from "@/pages/clients/ClientDetailPage"
+import { ReportPage } from "@/pages/reports/ReportPage"
 
 // Componente simples para proteger rotas privadas
 function PrivateRoute({ children }: { children: React.ReactNode }) {
