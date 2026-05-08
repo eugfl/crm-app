@@ -46,5 +46,12 @@ services:
       - /app/node_modules
     command: npm run dev -- --host
 
+  mailhog:
+    image: mailhog/mailhog
+    container_name: crm_mailhog
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # Web UI
+
 volumes:
   postgres_data:
