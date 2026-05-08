@@ -14,9 +14,12 @@ class Settings(BaseSettings):
     RESET_TOKEN_EXPIRE_MINUTES: int = 30
 
     FRONTEND_URL: str = "http://localhost:5173"
+    EMAILS_FROM_EMAIL: str = "contato@crm.local"
 
-    RESEND_API_KEY: str
-    RESEND_FROM_EMAIL: str
+    SMTP_HOST: str = "mailhog"
+    SMTP_PORT: int = 1025
+    SMTP_USER: str | None = None
+    SMTP_PASSWORD: str | None = None
 
     @property
     def DATABASE_URL(self) -> str:
