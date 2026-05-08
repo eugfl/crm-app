@@ -9,6 +9,7 @@ import { authService } from "./services/authService"
 import { AppLayout } from "./components/layout/AppLayout"
 import { ClientsPage } from "./pages/clients/ClientsPage"
 import { ClientDetailPage } from "./pages/clients/ClientDetailPage"
+import { ReportPage } from "./pages/reports/ReportPage"
 
 // Componente simples para proteger rotas privadas
 function PrivateRoute({ children }: { children: React.ReactNode }) {
@@ -40,7 +41,7 @@ function App() {
           <Route index element={<Navigate to="/clients" replace />} />
           <Route path="clients" element={<ClientsPage />} />
           <Route path="clients/:id" element={<ClientDetailPage />} />
-          <Route path="report" element={<div>Página de Relatório (Em desenvolvimento)</div>} />
+          <Route path="report" element={<ReportPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" replace />} />
