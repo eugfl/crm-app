@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 
 import { authService } from "@/services/authService"
-import type { LoginFormData, ForgotPasswordFormData, ResetPasswordFormData } from "@/types/forms"
+import type { LoginFormData, RegisterFormData, ForgotPasswordFormData, ResetPasswordFormData } from "@/types/forms"
 
 export function useLogin() {
   const navigate = useNavigate()
@@ -18,6 +18,23 @@ export function useLogin() {
     },
     onError: () => {
       toast.error("Usuário ou senha inválidos")
+    },
+  })
+}
+
+export function useRegister() {
+  const navigate = useNavigate()
+
+  return useMutation({
+    mutationFn: (data: RegisterFormData) =>
+      authService.register(data.username, data.email, data.password),
+    onSuccess: () => {
+      toast.success("Conta criada com sucesso!")
+      navigate("/login")
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.detail || "Erro ao criar conta"
+      toast.error(message)
     },
   })
 }

@@ -5,6 +5,12 @@ export const loginSchema = z.object({
   password: z.string().min(6, "Mínimo 6 caracteres"),
 })
 
+export const registerSchema = z.object({
+  username: z.string().min(3, "Mínimo 3 caracteres"),
+  email: z.string().email("E-mail inválido"),
+  password: z.string().min(6, "Mínimo 6 caracteres"),
+})
+
 export const forgotPasswordSchema = z.object({
   email: z.string().email("E-mail inválido"),
 })
@@ -33,6 +39,7 @@ export const contactSchema = z.object({
 })
 
 export type LoginFormData = z.infer<typeof loginSchema>
+export type RegisterFormData = z.infer<typeof registerSchema>
 export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>
 export type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>
 export type ClientFormData = z.infer<typeof clientSchema>
