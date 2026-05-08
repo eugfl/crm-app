@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.api.routes import auth
+from app.api.routes import auth, clients, contacts
 
 app = FastAPI(
     title="CRM API",
@@ -19,6 +19,8 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(clients.router)
+app.include_router(contacts.router)
 
 
 @app.get("/health")
