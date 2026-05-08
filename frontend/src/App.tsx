@@ -6,7 +6,11 @@ import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage"
 import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage"
 import { authService } from "./services/authService"
 
-// Componente simples para proteger rotas privadas futuramente
+import { AppLayout } from "./components/layout/AppLayout"
+import { ClientsPage } from "./pages/clients/ClientsPage"
+import { ClientDetailPage } from "./pages/clients/ClientDetailPage"
+
+// Componente simples para proteger rotas privadas
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   if (!authService.isAuthenticated()) {
     return <Navigate to="/login" replace />
@@ -24,10 +28,22 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-        {/* Rota inicial provisória */}
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        
-        {/* Futuras rotas protegidas (ex: /clients) entrarão aqui usando PrivateRoute */}
+        {/* Rotas Protegidas */}
+        <Route
+          path="/"
+          element={
+            <PrivateRoute>
+              <AppLayout />
+            </PrivateRoute>
+          }
+        >
+          <Route index element={<Navigate to="/clients" replace />} />
+          <Route path="clients" element={<ClientsPage />} />
+          <Route path="clients/:id" element={<ClientDetailPage />} />
+          <Route path="report" element={<div>Página de Relatório (Em desenvolvimento)</div>} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
   )
