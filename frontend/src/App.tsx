@@ -1,16 +1,33 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 
-import './App.css'
+import { LoginPage } from "./pages/auth/LoginPage"
+import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage"
+import { ResetPasswordPage } from "./pages/auth/ResetPasswordPage"
+import { authService } from "./services/authService"
+
+// Componente simples para proteger rotas privadas futuramente
+function PrivateRoute({ children }: { children: React.ReactNode }) {
+  if (!authService.isAuthenticated()) {
+    return <Navigate to="/login" replace />
+  }
+  return <>{children}</>
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-    <div>
-      <h1>CRM</h1>
-    </div>
-    </>
+    <BrowserRouter>
+      <Routes>
+        {/* Rotas de Autenticação */}
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+        {/* Rota inicial provisória */}
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        
+        {/* Futuras rotas protegidas (ex: /clients) entrarão aqui usando PrivateRoute */}
+      </Routes>
+    </BrowserRouter>
   )
 }
 
