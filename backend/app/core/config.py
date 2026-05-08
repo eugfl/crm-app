@@ -11,8 +11,12 @@ class Settings(BaseSettings):
     SECRET_KEY: str
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+    RESET_TOKEN_EXPIRE_MINUTES: int = 30
 
     FRONTEND_URL: str = "http://localhost:5173"
+
+    RESEND_API_KEY: str
+    RESEND_FROM_EMAIL: str
 
     @property
     def DATABASE_URL(self) -> str:
